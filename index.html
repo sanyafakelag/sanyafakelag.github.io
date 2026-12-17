@@ -6,19 +6,16 @@
   <title>sanyafakelag</title>
   <style>
     :root {
-      --bg-1: #07090f;
-      --bg-2: #0f1324;
-      --bg-3: #141029;
-      --bg-4: #0a1826;
-      --card: rgba(15, 19, 30, 0.78);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(255, 255, 255, 0.24);
-      --text: #f3f5f9;
-      --muted: #9aa4b8;
-      --btn-bg: rgba(255, 255, 255, 0.045);
-      --btn-hover: rgba(255, 255, 255, 0.09);
-      --accent: #7c5cff;
-      --accent-2: #38bdf8;
+      --bg: #050508;
+      --surface: rgba(13, 15, 24, 0.52);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f7ff;
+      --muted: #8b95b0;
+      --violet: #7c5cff;
+      --cyan: #38bdf8;
+      --pink: #e879f9;
+      --discord: #5865f2;
     }
 
     * {
@@ -28,102 +25,250 @@
     }
 
     html, body {
-      min-height: 100%;
+      height: 100%;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
       padding: 24px 16px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
-      background-size: 320% 320%;
-      animation: gradientShift 14s ease infinite;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
     }
 
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    /* Subtle Linear/Vercel-style radial grid backdrop */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 25%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 25%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
     }
 
-    @keyframes fadeIn {
+    /* Ambient deep-space glow */
+    .bg-aurora {
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 22% 20%, rgba(124, 92, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 78% 80%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(232, 121, 249, 0.05), transparent 55%);
+      filter: blur(40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Mouse/touch blurred spotlight */
+    .spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(124, 92, 255, 0.18) 0%,
+        rgba(56, 189, 248, 0.09) 35%,
+        transparent 70%
+      );
+      filter: blur(28px);
+      pointer-events: none;
+      transform: translate3d(-9999px, -9999px, 0);
+      will-change: transform;
+      z-index: 1;
+    }
+
+    /* Interactive stardust & click-burst canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 3D Perspective Stage */
+    .stage {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 440px;
+      perspective: 1200px;
+    }
+
+    /* Floating 3D-tilted centerpiece */
+    .card {
+      position: relative;
+      width: 100%;
+      padding: 40px 28px 34px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(20, 23, 36, 0.62) 0%, rgba(10, 12, 20, 0.56) 100%);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 1px 0 rgba(255, 255, 255, 0.12) inset;
+      text-align: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: cardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Subtle top specular highlight */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 20%),
+        rgba(255, 255, 255, 0.08),
+        transparent 55%
+      );
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    @keyframes cardEnter {
       from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(22px) scale(0.97);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 24px 28px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
-      text-align: center;
-      animation: fadeIn 0.7s ease-out both;
+    /* Floating avatar with rotating neon ring */
+    .avatar-float {
+      display: inline-block;
+      margin-bottom: 20px;
+      transform: translateZ(36px);
+      animation: floatY 5.5s ease-in-out infinite;
     }
 
-    .avatar-wrap {
-      width: 108px;
-      height: 108px;
-      margin: 0 auto 18px;
-      padding: 3px;
+    @keyframes floatY {
+      0%, 100% { transform: translateZ(36px) translateY(0px); }
+      50% { transform: translateZ(36px) translateY(-8px); }
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 114px;
+      height: 114px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 28px rgba(124, 92, 255, 0.35);
+      padding: 3px;
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-ring::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        var(--violet),
+        var(--cyan),
+        var(--pink),
+        var(--violet)
+      );
+      animation: spinRing 7s linear infinite;
+      filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.45));
+    }
+
+    .avatar-ring::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 180deg,
+        rgba(124, 92, 255, 0.35),
+        rgba(56, 189, 248, 0.35),
+        rgba(232, 121, 249, 0.25),
+        rgba(124, 92, 255, 0.35)
+      );
+      filter: blur(16px);
+      opacity: 0.7;
+      animation: spinRing 7s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
     }
 
     .avatar {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      display: block;
       object-fit: cover;
-      background: #131826;
+      display: block;
+      background: #0d101b;
+      border: 2px solid #080a12;
+    }
+
+    .profile {
+      transform: translateZ(24px);
+      margin-bottom: 28px;
     }
 
     .nickname {
-      font-size: 1.55rem;
+      font-size: 1.75rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      background: linear-gradient(120deg, #ffffff 15%, #c4b5fd 55%, #38bdf8 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 32px rgba(124, 92, 255, 0.22);
     }
 
     .bio {
       font-size: 0.96rem;
       color: var(--muted);
-      margin: 0 auto 26px;
-      max-width: 32ch;
+      letter-spacing: 0.01em;
     }
 
+    /* Staggered links */
     .links {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      transform: translateZ(20px);
     }
 
     .link-btn {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--btn-bg);
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
@@ -132,200 +277,527 @@
       font-weight: 500;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: btnStagger 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.28s ease;
+    }
+
+    .link-btn:nth-child(1) { animation-delay: 0.14s; }
+    .link-btn:nth-child(2) { animation-delay: 0.24s; }
+    .link-btn:nth-child(3) { animation-delay: 0.34s; }
+
+    @keyframes btnStagger {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sweeping shine effect on hover */
+    .link-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 35%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(255, 255, 255, 0.05) 65%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .link-btn:hover::after {
+      animation: shineSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes shineSweep {
+      0% { left: -130%; }
+      100% { left: 165%; }
     }
 
     .link-btn:hover {
-      background: var(--btn-hover);
-      border-color: var(--border-hover);
-      box-shadow: 0 0 22px rgba(124, 92, 255, 0.32), 0 8px 20px rgba(0, 0, 0, 0.35);
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.075);
+      border-color: var(--border-strong);
     }
 
     .link-btn:active {
-      transform: scale(1.03);
+      transform: translateY(-1px) scale(1.03);
     }
 
     .btn-telegram:hover {
       border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(56, 189, 248, 0.26);
     }
 
     .btn-discord:hover {
       border-color: rgba(88, 101, 242, 0.55);
-      box-shadow: 0 0 24px rgba(88, 101, 242, 0.38), 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(88, 101, 242, 0.3);
     }
 
     .btn-github:hover {
-      border-color: rgba(226, 232, 240, 0.45);
-      box-shadow: 0 0 24px rgba(226, 232, 240, 0.24), 0 8px 20px rgba(0, 0, 0, 0.35);
+      border-color: rgba(196, 181, 253, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(124, 92, 255, 0.24);
     }
 
     .link-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .icon {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       flex-shrink: 0;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .icon.telegram {
+      color: #38bdf8;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
+    }
+
+    .icon.discord {
+      color: #6c79ff;
+      filter: drop-shadow(0 0 8px rgba(88, 101, 242, 0.5));
+    }
+
+    .icon.github {
+      color: #e2e8f0;
+      filter: drop-shadow(0 0 8px rgba(226, 232, 240, 0.35));
+    }
+
+    .link-btn:hover .icon {
+      transform: scale(1.08);
+    }
+
+    .btn-telegram:hover .icon.telegram {
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.8));
+    }
+
+    .btn-discord:hover .icon.discord {
+      filter: drop-shadow(0 0 14px rgba(88, 101, 242, 0.85));
+    }
+
+    .btn-github:hover .icon.github {
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.65));
+    }
+
+    .label-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+
+    .label-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .label-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .arrow {
       color: var(--muted);
-      font-size: 0.95rem;
-      transition: transform 0.18s ease, color 0.18s ease;
+      font-size: 1rem;
+      transition: transform 0.2s ease, color 0.2s ease;
     }
 
     .link-btn:hover .arrow {
-      transform: translateX(3px);
+      transform: translateX(4px);
       color: var(--text);
     }
 
-    .telegram { color: #38bdf8; }
-    .discord { color: #5865f2; }
-    .github { color: #e2e8f0; }
-
+    /* Animated Toast */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 28px;
-      transform: translateX(-50%) translateY(16px);
-      background: rgba(20, 25, 40, 0.95);
+      transform: translateX(-50%) translateY(18px) scale(0.95);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(14, 17, 28, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: var(--text);
-      border: 1px solid rgba(88, 101, 242, 0.5);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(88, 101, 242, 0.28);
-      padding: 10px 18px;
-      border-radius: 12px;
+      border: 1px solid rgba(88, 101, 242, 0.55);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(88, 101, 242, 0.35);
+      padding: 11px 18px;
+      border-radius: 14px;
       font-size: 0.9rem;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition:
+        opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 100;
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+      flex-shrink: 0;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     @media (max-width: 480px) {
       .card {
-        padding: 28px 18px 24px;
-        border-radius: 20px;
+        padding: 32px 20px 26px;
+        border-radius: 24px;
       }
 
-      .avatar-wrap {
-        width: 96px;
-        height: 96px;
+      .avatar-ring {
+        width: 100px;
+        height: 100px;
       }
 
       .nickname {
-        font-size: 1.4rem;
+        font-size: 1.55rem;
       }
 
       .link-btn {
         padding: 13px 16px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-float,
+      .avatar-ring::before,
+      .avatar-ring::after {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="avatar-wrap">
-      <img
-        class="avatar"
-        src="https://github.com/jopaoslapredick.png?size=460"
-        alt="Аватар sanyafakelag"
-        width="108"
-        height="108"
-      >
-    </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-    <h1 class="nickname">sanyafakelag</h1>
-    <p class="bio">make cool stuff :D</p>
+  <main class="stage">
+    <section class="card" id="tilt-card" aria-label="Профиль sanyafakelag">
+      <div class="avatar-float">
+        <div class="avatar-ring">
+          <img
+            class="avatar"
+            src="https://github.com/jopaoslapredick.png?size=460"
+            alt="Аватар sanyafakelag"
+            width="108"
+            height="108"
+          >
+        </div>
+      </div>
 
-    <nav class="links" aria-label="Ссылки">
-      <a class="link-btn btn-telegram" href="https://t.me/sanyafakelag" target="_blank" rel="noopener noreferrer">
-        <span class="link-left">
-          <svg class="icon telegram" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.6 9.9c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.7 4.7 3.5c.9.7 2.2.2 2.4-.9L21.9 4.6zM9.2 13.6l8.6-5.4-6.9 6.7-.3 3.1-1.4-4.4z"/>
-          </svg>
-          <span>Telegram</span>
-        </span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <div class="profile">
+        <h1 class="nickname">sanyafakelag</h1>
+        <p class="bio">make cool stuff :D</p>
+      </div>
 
-      <button type="button" class="link-btn btn-discord" id="discord-btn" data-username="doublejumpexploit">
-        <span class="link-left">
-          <svg class="icon discord" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-          </svg>
-          <span>Discord</span>
-        </span>
-        <span class="arrow" aria-hidden="true">⎘</span>
-      </button>
+      <nav class="links" aria-label="Ссылки">
+        <a class="link-btn btn-telegram" href="https://t.me/sanyafakelag" target="_blank" rel="noopener noreferrer">
+          <span class="link-left">
+            <svg class="icon telegram" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.6 9.9c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.7 4.7 3.5c.9.7 2.2.2 2.4-.9L21.9 4.6zM9.2 13.6l8.6-5.4-6.9 6.7-.3 3.1-1.4-4.4z"/>
+            </svg>
+            <span class="label-col">
+              <span class="label-title">Telegram</span>
+              <span class="label-sub">@sanyafakelag</span>
+            </span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
 
-      <a class="link-btn btn-github" href="https://github.com/jopaoslapredick" target="_blank" rel="noopener noreferrer">
-        <span class="link-left">
-          <svg class="icon github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2z"/>
-          </svg>
-          <span>GitHub</span>
-        </span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </nav>
+        <button type="button" class="link-btn btn-discord" id="discord-btn" data-username="doublejumpexploit">
+          <span class="link-left">
+            <svg class="icon discord" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+            <span class="label-col">
+              <span class="label-title">Discord</span>
+              <span class="label-sub">doublejumpexploit</span>
+            </span>
+          </span>
+          <span class="arrow" aria-hidden="true">⎘</span>
+        </button>
+
+        <a class="link-btn btn-github" href="https://github.com/jopaoslapredick" target="_blank" rel="noopener noreferrer">
+          <span class="link-left">
+            <svg class="icon github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2z"/>
+            </svg>
+            <span class="label-col">
+              <span class="label-title">GitHub</span>
+              <span class="label-sub">jopaoslapredick</span>
+            </span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-text"></span>
+  </div>
 
   <script>
-    const discordBtn = document.getElementById('discord-btn');
-    const toast = document.getElementById('toast');
-    let toastTimer;
+    (() => {
+      const card = document.getElementById('tilt-card');
+      const spotlight = document.getElementById('spotlight');
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      const discordBtn = document.getElementById('discord-btn');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
 
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2400);
-    }
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    function fallbackCopy(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      const copied = document.execCommand('copy');
-      document.body.removeChild(textarea);
-      return copied;
-    }
+      const pointer = {
+        x: width * 0.5,
+        y: height * 0.5,
+        tx: width * 0.5,
+        ty: height * 0.5,
+        active: false
+      };
 
-    discordBtn.addEventListener('click', async () => {
-      const username = discordBtn.dataset.username;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(username);
-        } else if (!fallbackCopy(username)) {
-          throw new Error('Copy failed');
-        }
-        showToast(`Discord скопирован: ${username}`);
-      } catch {
-        if (fallbackCopy(username)) {
-          showToast(`Discord скопирован: ${username}`);
-        } else {
-          showToast(`Discord: ${username}`);
+      const tilt = {
+        rx: 0,
+        ry: 0,
+        targetRx: 0,
+        targetRy: 0
+      };
+
+      const STAR_COUNT = 85;
+      const COLORS = ['rgba(255,255,255,', 'rgba(167,139,250,', 'rgba(56,189,248,', 'rgba(232,121,249,'];
+      const stars = [];
+      const bursts = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initStars() {
+        stars.length = 0;
+        for (let i = 0; i < STAR_COUNT; i++) {
+          const depth = 0.25 + Math.random() * 0.85;
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.22 * depth,
+            vy: (-0.08 - Math.random() * 0.25) * depth,
+            radius: 0.7 + Math.random() * 1.7 * depth,
+            depth,
+            alpha: 0.2 + Math.random() * 0.6,
+            twinkle: Math.random() * Math.PI * 2,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)]
+          });
         }
       }
-    });
+
+      function spawnBurst(x, y, count = 18) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const speed = 1.4 + Math.random() * 4.2;
+          bursts.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            radius: 1.4 + Math.random() * 2.2,
+            life: 1,
+            decay: 0.02 + Math.random() * 0.022,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)]
+          });
+        }
+      }
+
+      function updatePointer(clientX, clientY) {
+        pointer.tx = clientX;
+        pointer.ty = clientY;
+        pointer.active = true;
+
+        const rect = card.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (clientX - cx) / (width * 0.5);
+        const dy = (clientY - cy) / (height * 0.5);
+
+        const maxTilt = 9;
+        tilt.targetRy = Math.max(-1, Math.min(1, dx)) * maxTilt;
+        tilt.targetRx = Math.max(-1, Math.min(1, -dy)) * maxTilt;
+
+        const mx = ((clientX - rect.left) / rect.width) * 100;
+        const my = ((clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', `${mx.toFixed(1)}%`);
+        card.style.setProperty('--my', `${my.toFixed(1)}%`);
+      }
+
+      function resetTilt() {
+        tilt.targetRx = 0;
+        tilt.targetRy = 0;
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        updatePointer(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', resetTilt);
+      window.addEventListener('blur', resetTilt);
+
+      window.addEventListener('pointerdown', (e) => {
+        updatePointer(e.clientX, e.clientY);
+        spawnBurst(e.clientX, e.clientY, 20);
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initStars();
+      });
+
+      function animate() {
+        // Smoothly lerp pointer & 3D tilt
+        pointer.x += (pointer.tx - pointer.x) * 0.12;
+        pointer.y += (pointer.ty - pointer.y) * 0.12;
+
+        tilt.rx += (tilt.targetRx - tilt.rx) * 0.1;
+        tilt.ry += (tilt.targetRy - tilt.ry) * 0.1;
+
+        card.style.transform = `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`;
+        spotlight.style.transform = `translate3d(${(pointer.x - 260).toFixed(1)}px, ${(pointer.y - 260).toFixed(1)}px, 0)`;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const parallaxX = ((pointer.x - width * 0.5) / width) * 38;
+        const parallaxY = ((pointer.y - height * 0.5) / height) * 38;
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.twinkle += 0.025;
+
+          if (s.x < -10) s.x = width + 10;
+          if (s.x > width + 10) s.x = -10;
+          if (s.y < -10) s.y = height + 10;
+          if (s.y > height + 10) s.y = -10;
+
+          const drawX = s.x - parallaxX * s.depth;
+          const drawY = s.y - parallaxY * s.depth;
+          const alpha = s.alpha * (0.65 + 0.35 * Math.sin(s.twinkle));
+
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `${s.color}${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vx *= 0.96;
+          b.vy *= 0.96;
+          b.vy += 0.03;
+          b.life -= b.decay;
+
+          if (b.life <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.radius * b.life, 0, Math.PI * 2);
+          ctx.fillStyle = `${b.color}${b.life.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resizeCanvas();
+      initStars();
+      requestAnimationFrame(animate);
+
+      // Discord copy + animated toast
+      let toastTimer;
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2400);
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      discordBtn.addEventListener('click', async () => {
+        const username = discordBtn.dataset.username;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(username);
+          } else if (!fallbackCopy(username)) {
+            throw new Error('Copy failed');
+          }
+          showToast(`Скопировано: ${username}`);
+        } catch {
+          if (fallbackCopy(username)) {
+            showToast(`Скопировано: ${username}`);
+          } else {
+            showToast(`Discord: ${username}`);
+          }
+        }
+      });
+    })();
   </script>
 </body>
 </html>
