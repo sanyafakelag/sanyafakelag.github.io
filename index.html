@@ -349,6 +349,83 @@
       letter-spacing: 0.015em;
     }
 
+    /* Collapsible Bio / Обо мне Accordion */
+    .bio-accordion {
+      margin: 14px auto 0;
+      text-align: left;
+    }
+
+    .bio-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(165, 243, 252, 0.045);
+      border: 1px solid rgba(165, 243, 252, 0.14);
+      color: var(--ice);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .bio-toggle:hover {
+      background: rgba(165, 243, 252, 0.085);
+      border-color: rgba(125, 211, 252, 0.36);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+    }
+
+    .bio-chevron {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+
+    .bio-accordion.is-open .bio-chevron {
+      transform: rotate(180deg);
+    }
+
+    .bio-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease, margin-top 0.28s ease;
+    }
+
+    .bio-accordion.is-open .bio-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    .bio-panel-inner {
+      overflow: hidden;
+    }
+
+    .bio-list {
+      list-style: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(7, 13, 28, 0.65);
+      border: 1px solid rgba(165, 243, 252, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .bio-list li strong {
+      color: var(--ice);
+      font-weight: 600;
+    }
+
     /* Staggered links */
     .links {
       display: flex;
@@ -872,56 +949,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    /* Chibi Rei sitting on the top border of the terminal with dangling legs */
-    .rei-walker {
-      position: absolute;
-      top: -62px;
-      left: 24px;
-      width: 78px;
-      height: 82px;
-      z-index: 30;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(14px) scale(0.82);
-      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.65));
-      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .rei-walker.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .rei-walker-inner {
-      width: 100%;
-      height: 100%;
-      transform-origin: center bottom;
-      transition: transform 0.28s ease;
-    }
-
-    .rei-walker.is-visible .rei-walker-inner {
-      animation: reiSitSway 2.4s ease-in-out infinite;
-    }
-
-    .rei-walker.is-flipped .rei-walker-inner {
-      transform: scaleX(-1);
-    }
-
-    .rei-walker.is-reacting .rei-walker-inner {
-      animation: reiHop 0.44s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes reiSitSway {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-3px) rotate(1.5deg); }
-    }
-
-    @keyframes reiHop {
-      0% { transform: translateY(0) scale(1); }
-      45% { transform: translateY(-14px) scale(1.06); }
-      100% { transform: translateY(0) scale(1); }
-    }
-
     .console-header {
       display: flex;
       align-items: center;
@@ -1108,33 +1135,12 @@
       100% { transform: translate(0, 0); filter: none; }
     }
 
-    /* Chibi Rei Easter Egg Popup inside Terminal */
-    .rei-popup {
-      position: absolute;
-      right: 18px;
-      bottom: 58px;
-      z-index: 12;
-      width: 96px;
-      height: 96px;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(24px) scale(0.75);
-      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75));
-      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .rei-popup.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Full-Terminal Aviator Photo Overlay */
-    .aviator-overlay {
+    /* Full-Terminal Secret Photo Overlay */
+    .secret-photo-overlay {
       position: absolute;
       inset: 0;
       z-index: 20;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       background: rgba(4, 7, 17, 0.95);
@@ -1149,44 +1155,26 @@
         visibility 0.38s ease;
     }
 
-    .aviator-overlay.is-visible {
+    .secret-photo-overlay.is-visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
       transform: perspective(900px) rotateX(0deg) scale(1);
     }
 
-    .aviator-overlay.is-leaving {
+    .secret-photo-overlay.is-leaving {
       animation: winGlitch 0.32s steps(2) 2;
       opacity: 0;
       transform: scale(0.95);
     }
 
-    .aviator-img {
+    .secret-photo-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       border: 2px solid rgba(56, 189, 248, 0.65);
       box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.35);
-    }
-
-    .aviator-caption {
-      position: absolute;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 6px 18px;
-      border-radius: 999px;
-      background: rgba(4, 7, 17, 0.8);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(165, 243, 252, 0.55);
-      color: var(--ice);
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.4);
     }
 
     /* Animated Toast */
@@ -1287,6 +1275,27 @@
       <div class="profile">
         <h1 class="nickname" id="nickname-trigger" title="Нажми для перелива">sanyafakelag</h1>
         <p class="bio">make cool stuff :D</p>
+        <div class="bio-accordion" id="bio-accordion">
+          <button type="button" class="bio-toggle" id="bio-toggle" aria-expanded="false" aria-controls="bio-panel">
+            <span>Bio / Обо мне</span>
+            <svg class="bio-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="bio-panel" id="bio-panel">
+            <div class="bio-panel-inner">
+              <ul class="bio-list">
+                <li><strong>Имя:</strong> саня фейклаг aka sanyok</li>
+                <li><strong>Страна:</strong> Россия</li>
+                <li><strong>Интересы:</strong> код, джейлбрейк и рут-права, прошивка устройств, помощь новичкам</li>
+                <li><strong>Устройства:</strong> iPhone 11 Pro Max (временно), vivo y55, Redmi 10T</li>
+                <li><strong>Мечта:</strong> Pixel 10 XL и iPhone 15 Pro Max</li>
+                <li><strong>Сетап:</strong> два монитора — Thunderbot 100Hz 24" (второй) и TCL 300Hz 27" (основной), мышь Ajazz AK820, клавиатура Attack Shark X11</li>
+                <li><strong>Факт:</strong> любит пиццу</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
 
       <nav class="links" aria-label="Ссылки">
@@ -1398,9 +1407,6 @@
   <!-- Secret Console Modal -->
   <div class="console-modal" id="console-modal" aria-hidden="true" role="dialog" aria-label="Секретный терминал">
     <div class="console-stage" id="console-stage">
-      <div class="rei-walker" id="rei-walker" aria-hidden="true">
-        <div class="rei-walker-inner" id="rei-walker-inner"></div>
-      </div>
       <div class="console-win" id="console-win">
         <div class="console-scanline" aria-hidden="true"></div>
         <div class="console-header">
@@ -1411,7 +1417,7 @@
           <button type="button" class="console-close" id="console-close" aria-label="Закрыть консоль">×</button>
         </div>
         <div class="console-body" id="console-output">
-          <div class="console-line sys">NERV_OS v0.94 // введите "help" для списка команд</div>
+          <div class="console-line sys">~/console // введите "help" для списка команд</div>
         </div>
         <form class="console-form" id="console-form" autocomplete="off">
           <span class="console-prompt">&gt;_</span>
@@ -1431,9 +1437,8 @@
             </svg>
           </button>
         </form>
-        <div class="aviator-overlay" id="aviator-overlay" aria-hidden="true" title="Нажмите, чтобы закрыть">
-          <img class="aviator-img" src="IMG_0138.JPG" alt="AVIATOR" loading="lazy">
-          <div class="aviator-caption">AVIATOR</div>
+        <div class="secret-photo-overlay" id="secret-photo-overlay" aria-hidden="true" title="Нажмите, чтобы закрыть">
+          <img class="secret-photo-img" src="IMG_0138.JPG" alt="" loading="lazy">
         </div>
       </div>
     </div>
@@ -1906,6 +1911,14 @@
       ytScript.async = true;
       document.head.appendChild(ytScript);
 
+      // Collapsible Bio Accordion
+      const bioAccordion = document.getElementById('bio-accordion');
+      const bioToggle = document.getElementById('bio-toggle');
+      bioToggle.addEventListener('click', () => {
+        const isOpen = bioAccordion.classList.toggle('is-open');
+        bioToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
       // Web Audio API Synthesized Sounds + Secret Console
       const consoleTrigger = document.getElementById('console-trigger');
       const consoleModal = document.getElementById('console-modal');
@@ -1914,11 +1927,8 @@
       const consoleOutput = document.getElementById('console-output');
       const consoleForm = document.getElementById('console-form');
       const consoleInput = document.getElementById('console-input');
-      const reiWalker = document.getElementById('rei-walker');
-      const reiWalkerInner = document.getElementById('rei-walker-inner');
-      const aviatorOverlay = document.getElementById('aviator-overlay');
-
-      reiWalkerInner.innerHTML = '<img src="deepseek_20261218_t392ir.PNG" alt="Чиби Аянами Рей" style="width:100%;height:100%;object-fit:contain;display:block;">';
+      const secretPhotoOverlay = document.getElementById('secret-photo-overlay');
+      const sessionStart = Date.now();
 
       let audioCtx = null;
       function getAudioCtx() {
@@ -2014,7 +2024,7 @@
         setTimeout(() => consoleWin.classList.remove('is-glitching'), duration);
       }
 
-      // Rei Dialogue & Top-Border Walking State
+      // Rei Dialogue State
       const REI_REPLIES = [
         'Я не знаю, что тебе ответить.',
         'Мне всё равно.',
@@ -2022,49 +2032,21 @@
         'Если хочешь, я останусь.',
         'Тишина тоже ответ.'
       ];
+      const REI_OWNER_REPLIES = [
+        'sanyafakelag? Он создал этот терминал.',
+        'Я знаю только ник. Этого достаточно.',
+        'Он разбирается в коде и прошивках.',
+        'Спроси у него сам. Я лишь голос в консоли.',
+        'саня фейклаг aka sanyok — тот, кто наблюдает за этим экраном.'
+      ];
       let inReiDialogue = false;
       let lastReiReplyIdx = -1;
-      let reiWalkX = 24;
-      let reiWalkDir = 1;
-      let reiWalkRaf = null;
-
-      function stepReiWalk() {
-        if (!inReiDialogue) return;
-        const winWidth = consoleWin.clientWidth || 320;
-        const maxX = Math.max(24, winWidth - 96);
-        reiWalkX += reiWalkDir * 0.45;
-        if (reiWalkX >= maxX) {
-          reiWalkX = maxX;
-          reiWalkDir = -1;
-          reiWalker.classList.add('is-flipped');
-        } else if (reiWalkX <= 24) {
-          reiWalkX = 24;
-          reiWalkDir = 1;
-          reiWalker.classList.remove('is-flipped');
-        }
-        reiWalker.style.left = `${reiWalkX.toFixed(1)}px`;
-        reiWalkRaf = requestAnimationFrame(stepReiWalk);
-      }
-
-      function reactReiWalker() {
-        reiWalker.classList.remove('is-reacting');
-        void reiWalker.offsetWidth;
-        reiWalker.classList.add('is-reacting');
-        reiWalkDir *= -1;
-        reiWalker.classList.toggle('is-flipped', reiWalkDir < 0);
-        setTimeout(() => reiWalker.classList.remove('is-reacting'), 440);
-      }
+      let lastOwnerReplyIdx = -1;
 
       function startReiDialogue() {
         triggerGlitch(500);
         playEasterEggSound('rei');
-        if (!inReiDialogue) {
-          inReiDialogue = true;
-          reiWalker.classList.add('is-visible');
-          cancelAnimationFrame(reiWalkRaf);
-          reiWalkRaf = requestAnimationFrame(stepReiWalk);
-        }
-        reactReiWalker();
+        inReiDialogue = true;
         appendLog('Рей: Я здесь. Что хотел?', 'rei');
         appendLog('(напиши "exit" или "выход", чтобы закончить диалог)', 'sys');
       }
@@ -2072,21 +2054,26 @@
       function stopReiDialogue(quiet = false) {
         if (!inReiDialogue) return;
         inReiDialogue = false;
-        cancelAnimationFrame(reiWalkRaf);
         if (!quiet) {
-          const rect = reiWalker.getBoundingClientRect();
-          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
           appendLog('Рей: До встречи.', 'rei');
         }
-        reiWalker.classList.remove('is-visible', 'is-reacting', 'is-flipped');
       }
 
       function replyAsRei(normalizedInput = '') {
         playEasterEggSound('rei');
-        reactReiWalker();
 
         if (/^(привет|здравствуй|здравствуйте|ку|хай|hi|hello|йо)[!.,?\s]*$/i.test(normalizedInput)) {
           appendLog('Рей: Привет. Зачем позвал?', 'rei');
+          return;
+        }
+
+        if (/(кто|создал|создатель|владелец|автор|админ|хозяин|sanyafakelag|sanyok|саня|фейклаг|owner)/i.test(normalizedInput)) {
+          let oIdx;
+          do {
+            oIdx = Math.floor(Math.random() * REI_OWNER_REPLIES.length);
+          } while (oIdx === lastOwnerReplyIdx && REI_OWNER_REPLIES.length > 1);
+          lastOwnerReplyIdx = oIdx;
+          appendLog(`Рей: ${REI_OWNER_REPLIES[oIdx]}`, 'rei');
           return;
         }
 
@@ -2098,26 +2085,45 @@
         appendLog(`Рей: ${REI_REPLIES[idx]}`, 'rei');
       }
 
-      let aviatorTimer = null;
-      function hideAviatorEgg() {
-        if (!aviatorOverlay.classList.contains('is-visible')) return;
-        clearTimeout(aviatorTimer);
-        aviatorOverlay.classList.add('is-leaving');
+      let secretPhotoTimer = null;
+      function hideSecretPhoto() {
+        if (!secretPhotoOverlay.classList.contains('is-visible')) return;
+        clearTimeout(secretPhotoTimer);
+        secretPhotoOverlay.classList.add('is-leaving');
         setTimeout(() => {
-          aviatorOverlay.classList.remove('is-visible', 'is-leaving');
-          aviatorOverlay.setAttribute('aria-hidden', 'true');
+          secretPhotoOverlay.classList.remove('is-visible', 'is-leaving');
+          secretPhotoOverlay.setAttribute('aria-hidden', 'true');
         }, 320);
       }
 
-      function triggerAviatorEgg() {
+      function triggerSecretPhoto() {
         triggerGlitch(500);
-        playEasterEggSound('aviator');
-        appendLog('Загрузка протокола AVIATOR...', 'rei');
-        aviatorOverlay.classList.remove('is-leaving');
-        aviatorOverlay.classList.add('is-visible');
-        aviatorOverlay.setAttribute('aria-hidden', 'false');
-        clearTimeout(aviatorTimer);
-        aviatorTimer = setTimeout(hideAviatorEgg, 5000);
+        playEasterEggSound('secret');
+        appendLog('Загрузка файла...', 'sys');
+        secretPhotoOverlay.classList.remove('is-leaving');
+        secretPhotoOverlay.classList.add('is-visible');
+        secretPhotoOverlay.setAttribute('aria-hidden', 'false');
+        clearTimeout(secretPhotoTimer);
+        secretPhotoTimer = setTimeout(hideSecretPhoto, 5000);
+      }
+
+      function formatUptime(ms) {
+        const totalSec = Math.floor(ms / 1000);
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        const pad = (n) => (n < 10 ? `0${n}` : `${n}`);
+        return `${pad(h)}:${pad(m)}:${pad(s)}`;
+      }
+
+      function runSysCommand() {
+        appendLog('OS: Arch Linux / Windows 11', 'sys');
+        appendLog('Host: sanyafakelag.github.io', 'sys');
+        appendLog('User: sanyafakelag', 'sys');
+        appendLog('IP: 192.1488.67.67', 'sys');
+        appendLog(`Uptime: ${formatUptime(Date.now() - sessionStart)}`, 'sys');
+        appendLog('Rei status: online', 'sys');
+        appendLog('Secret: hidden', 'sys');
       }
 
       function syncMobileViewport() {
@@ -2150,7 +2156,7 @@
       }
 
       function closeConsole() {
-        hideAviatorEgg();
+        hideSecretPhoto();
         stopReiDialogue(true);
         consoleModal.classList.remove('is-open');
         consoleModal.setAttribute('aria-hidden', 'true');
@@ -2161,7 +2167,7 @@
       consoleModal.addEventListener('click', (e) => {
         if (e.target === consoleModal) closeConsole();
       });
-      aviatorOverlay.addEventListener('click', hideAviatorEgg);
+      secretPhotoOverlay.addEventListener('click', hideSecretPhoto);
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && consoleModal.classList.contains('is-open')) {
@@ -2197,11 +2203,14 @@
 
         if (['аянами рей', 'аянами', 'рей', 'ayanami', 'rei'].includes(normalized)) {
           startReiDialogue();
-        } else if (['найыр', 'наир', 'aviator'].includes(normalized)) {
-          triggerAviatorEgg();
+        } else if (['найыр', 'наир'].includes(normalized)) {
+          triggerSecretPhoto();
+        } else if (normalized === 'sys') {
+          runSysCommand();
         } else if (normalized === 'help') {
           appendLog('Доступные команды:', 'sys');
           appendLog('  help — список команд', 'sys');
+          appendLog('  sys — системная информация', 'sys');
           appendLog('  аянами рей / rei — поговорить с Аянами Рей', 'sys');
           appendLog('  clear — очистить терминал', 'sys');
         } else if (normalized === 'clear') {
