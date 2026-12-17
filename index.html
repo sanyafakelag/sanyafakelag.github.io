@@ -571,6 +571,7 @@
     .media-art {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
     }
@@ -991,8 +992,21 @@
     }
 
     .console-line.rei {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       color: #bae6fd;
       text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+
+    .rei-msg-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(165, 243, 252, 0.45);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
     }
 
     .console-line.sys {
@@ -1316,78 +1330,10 @@
         </a>
       </nav>
 
-      <!-- Compact Rei Art + YouTube Audio Player -->
+      <!-- Compact Rei GIF + YouTube Audio Player -->
       <div class="player" id="music-player" aria-label="Музыкальный плеер">
         <div class="media-viz-wrap" id="viz-trigger" role="button" tabindex="0" aria-label="Переключить воспроизведение">
-          <svg class="media-art" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="skyGrad" x1="0" y1="0" x2="0.2" y2="1">
-                <stop offset="0%" stop-color="#050b1c"/>
-                <stop offset="52%" stop-color="#0c1d42"/>
-                <stop offset="100%" stop-color="#173463"/>
-              </linearGradient>
-              <radialGradient id="moonGlow" cx="68%" cy="34%" r="34%">
-                <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.95"/>
-                <stop offset="22%" stop-color="#bae6fd" stop-opacity="0.65"/>
-                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.18"/>
-                <stop offset="100%" stop-color="#050b1c" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0d234a"/>
-                <stop offset="100%" stop-color="#040814"/>
-              </linearGradient>
-              <linearGradient id="reiArtHair" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e0f2fe"/>
-                <stop offset="45%" stop-color="#7dd3fc"/>
-                <stop offset="100%" stop-color="#3b82f6"/>
-              </linearGradient>
-              <linearGradient id="reiArtSuit" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f8fafc"/>
-                <stop offset="100%" stop-color="#93c5fd"/>
-              </linearGradient>
-            </defs>
-            <!-- Twilight Sky & Moon -->
-            <rect width="400" height="225" fill="url(#skyGrad)"/>
-            <rect width="400" height="225" fill="url(#moonGlow)"/>
-            <circle cx="272" cy="76" r="24" fill="#f8fafc" opacity="0.95"/>
-            <circle cx="272" cy="76" r="29" fill="none" stroke="#bae6fd" stroke-width="1" opacity="0.35"/>
-            <!-- Subtle Stars -->
-            <circle cx="52" cy="36" r="1.1" fill="#e0f2fe" opacity="0.7"/>
-            <circle cx="118" cy="24" r="0.9" fill="#bae6fd" opacity="0.6"/>
-            <circle cx="195" cy="48" r="1.2" fill="#ffffff" opacity="0.8"/>
-            <circle cx="342" cy="34" r="1" fill="#e0f2fe" opacity="0.65"/>
-            <circle cx="368" cy="84" r="0.9" fill="#bae6fd" opacity="0.5"/>
-            <!-- Moonlit Ocean -->
-            <rect x="0" y="150" width="400" height="75" fill="url(#seaGrad)"/>
-            <ellipse cx="272" cy="153" rx="68" ry="2.2" fill="#bae6fd" opacity="0.38"/>
-            <ellipse cx="272" cy="162" rx="44" ry="1.6" fill="#7dd3fc" opacity="0.32"/>
-            <ellipse cx="272" cy="173" rx="26" ry="1.2" fill="#e0f2fe" opacity="0.28"/>
-            <ellipse cx="272" cy="186" rx="14" ry="1" fill="#bae6fd" opacity="0.24"/>
-            <!-- Rei Ayanami Anime Profile/Portrait on Left-Center -->
-            <!-- Back Hair -->
-            <path d="M126 112 C116 74, 146 46, 174 48 C198 50, 214 70, 212 104 C210 124, 198 140, 186 148 L128 148 C122 136, 124 122, 126 112 Z" fill="url(#reiArtHair)"/>
-            <!-- Neck & Plugsuit Shoulders -->
-            <path d="M158 140 L176 140 L178 158 L156 158 Z" fill="#fde8e8"/>
-            <path d="M114 225 C120 182, 142 158, 166 156 C192 156, 216 180, 224 225 Z" fill="url(#reiArtSuit)"/>
-            <path d="M150 156 L167 174 L184 156 L180 166 L167 180 L154 166 Z" fill="#ef4444"/>
-            <circle cx="167" cy="185" r="4.5" fill="#f97316" stroke="#ffffff" stroke-width="1.2"/>
-            <path d="M136 176 L148 182 L144 225 L128 225 Z" fill="#0f172a" opacity="0.88"/>
-            <path d="M198 176 L186 182 L190 225 L206 225 Z" fill="#0f172a" opacity="0.88"/>
-            <!-- Face (3/4 view looking toward moon) -->
-            <path d="M148 92 C148 72, 166 64, 182 68 C196 72, 202 88, 200 108 C198 124, 186 138, 172 139 C158 139, 148 122, 148 92 Z" fill="#fff1f2"/>
-            <!-- Crimson Anime Eye -->
-            <ellipse cx="184" cy="102" rx="4.2" ry="5.6" fill="#dc2626"/>
-            <circle cx="184.5" cy="102" r="2" fill="#7f1d1d"/>
-            <circle cx="182.8" cy="99.6" r="1.4" fill="#ffffff"/>
-            <path d="M178 96 Q184 93 190 96.5" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M178 90 L189 91.5" fill="none" stroke="#3b82f6" stroke-width="1.2" stroke-linecap="round"/>
-            <!-- Delicate Mouth -->
-            <path d="M180 124 Q184 125.5 188 124" fill="none" stroke="#be123c" stroke-width="1.2" stroke-linecap="round"/>
-            <!-- Soft Anime Bangs & Wind-Swept Strands -->
-            <path d="M138 96 C140 62, 164 48, 184 52 C198 55, 206 68, 204 86 C198 76, 192 75, 188 88 C184 76, 176 74, 170 90 C166 76, 158 76, 152 94 C146 86, 142 90, 138 96 Z" fill="url(#reiArtHair)"/>
-            <path d="M150 86 C142 108, 140 132, 148 152 C152 134, 154 114, 156 94 Z" fill="#bae6fd" opacity="0.9"/>
-            <path d="M124 116 C106 122, 92 126, 82 122 C96 132, 114 130, 128 124 Z" fill="#7dd3fc" opacity="0.72"/>
-          </svg>
+          <img class="media-art" src="bh.gif" alt="Аянами Рей" loading="lazy">
         </div>
         <div class="player-top">
           <button type="button" class="play-btn" id="play-toggle" aria-label="Воспроизвести трек">
@@ -1535,82 +1481,18 @@
       const bursts = [];
       const chibis = [];
 
-      // Anime-style Chibi Rei Ayanami SVG (voluminous sky-blue hair, expressive crimson eyes, white plugsuit, dangling legs)
-      const CHIBI_REI_SVG = `
-        <svg viewBox="0 0 96 104" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="chibiHair" x1="0" y1="0" x2="0.6" y2="1">
-              <stop offset="0%" stop-color="#e0f2fe"/>
-              <stop offset="50%" stop-color="#7dd3fc"/>
-              <stop offset="100%" stop-color="#3b82f6"/>
-            </linearGradient>
-            <linearGradient id="chibiSuit" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#dbeafe"/>
-            </linearGradient>
-            <linearGradient id="chibiEye" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ef4444"/>
-              <stop offset="65%" stop-color="#dc2626"/>
-              <stop offset="100%" stop-color="#991b1b"/>
-            </linearGradient>
-          </defs>
-          <!-- Soft voluminous back hair -->
-          <path d="M18 40 C12 20, 26 6, 48 6 C70 6, 84 20, 78 40 C82 50, 78 58, 70 60 L26 60 C18 58, 14 50, 18 40 Z" fill="url(#chibiHair)"/>
-          <!-- Dangling Chibi Legs (hanging over terminal top edge) -->
-          <path d="M36 82 C34 90, 34 96, 37 100 C39 102, 43 101, 43 97 L44 82 Z" fill="url(#chibiSuit)" stroke="#93c5fd" stroke-width="1.2"/>
-          <path d="M60 82 C62 90, 62 96, 59 100 C57 102, 53 101, 53 97 L52 82 Z" fill="url(#chibiSuit)" stroke="#93c5fd" stroke-width="1.2"/>
-          <ellipse cx="38.5" cy="99" rx="4.2" ry="2.4" fill="#1e293b"/>
-          <ellipse cx="57.5" cy="99" rx="4.2" ry="2.4" fill="#1e293b"/>
-          <!-- Sitting Chibi Plugsuit Torso -->
-          <path d="M32 58 C28 64, 28 78, 32 84 L64 84 C68 78, 68 64, 64 58 Z" fill="url(#chibiSuit)" stroke="#93c5fd" stroke-width="1.3"/>
-          <!-- Plugsuit dark navy side panels -->
-          <path d="M31 64 L37 66 L36 81 L31 81 Z" fill="#1e293b"/>
-          <path d="M65 64 L59 66 L60 81 L65 81 Z" fill="#1e293b"/>
-          <!-- Red/Orange Plugsuit Collar & Chest Interface -->
-          <path d="M36 56 L48 64 L60 56 L57 61 L48 67 L39 61 Z" fill="#ef4444"/>
-          <circle cx="48" cy="69" r="3.2" fill="#f97316" stroke="#ffffff" stroke-width="1"/>
-          <rect x="39" y="69" width="4" height="1.8" rx="0.9" fill="#38bdf8"/>
-          <rect x="53" y="69" width="4" height="1.8" rx="0.9" fill="#38bdf8"/>
-          <!-- Little Chibi Arms resting on edge -->
-          <path d="M32 61 C24 66, 23 75, 28 79 C31 80, 34 75, 35 69 Z" fill="url(#chibiSuit)" stroke="#93c5fd" stroke-width="1.1"/>
-          <path d="M64 61 C72 66, 73 75, 68 79 C65 80, 62 75, 61 69 Z" fill="url(#chibiSuit)" stroke="#93c5fd" stroke-width="1.1"/>
-          <!-- Rounded Anime Chibi Head -->
-          <path d="M24 38 C24 20, 34 14, 48 14 C62 14, 72 20, 72 38 C72 51, 61 59, 48 59 C35 59, 24 51, 24 38 Z" fill="#fff5f5"/>
-          <!-- Calm anime brows -->
-          <path d="M30 33.5 Q35 32.5 40 34.5" fill="none" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M66 33.5 Q61 32.5 56 34.5" fill="none" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
-          <!-- Expressive Anime Crimson Eyes -->
-          <ellipse cx="36" cy="41.5" rx="5" ry="6" fill="url(#chibiEye)"/>
-          <ellipse cx="60" cy="41.5" rx="5" ry="6" fill="url(#chibiEye)"/>
-          <circle cx="36" cy="42" r="2.2" fill="#7f1d1d"/>
-          <circle cx="60" cy="42" r="2.2" fill="#7f1d1d"/>
-          <circle cx="34" cy="39" r="1.9" fill="#ffffff"/>
-          <circle cx="58" cy="39" r="1.9" fill="#ffffff"/>
-          <circle cx="37.8" cy="44.2" r="0.9" fill="#ffffff" opacity="0.85"/>
-          <circle cx="61.8" cy="44.2" r="0.9" fill="#ffffff" opacity="0.85"/>
-          <!-- Curved Upper Lashes -->
-          <path d="M30.5 38.5 Q36 34.8 41.5 38.5" fill="none" stroke="#1e293b" stroke-width="1.9" stroke-linecap="round"/>
-          <path d="M54.5 38.5 Q60 34.8 65.5 38.5" fill="none" stroke="#1e293b" stroke-width="1.9" stroke-linecap="round"/>
-          <!-- Soft Blush -->
-          <ellipse cx="29.5" cy="46.5" rx="3.2" ry="1.4" fill="#fda4af" opacity="0.55"/>
-          <ellipse cx="66.5" cy="46.5" rx="3.2" ry="1.4" fill="#fda4af" opacity="0.55"/>
-          <!-- Small Neutral Mouth -->
-          <path d="M45.5 51 Q48 52.2 50.5 51" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
-          <!-- Layered Soft Anime Bangs -->
-          <path d="M21 35 C22 15, 34 8, 48 8 C62 8, 74 15, 75 35 C70 28, 65 26, 62 36 C58 26, 53 24, 49 38 C46 24, 40 25, 36 36 C32 25, 26 28, 21 35 Z" fill="url(#chibiHair)"/>
-          <!-- Anime Hair Highlight Arc -->
-          <path d="M30 20 Q48 14 66 20" fill="none" stroke="#f0f9ff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-          <!-- Face-framing Soft Side Locks -->
-          <path d="M22 31 C18 43, 19 55, 26 62 C26 52, 25 43, 27 33 Z" fill="#7dd3fc"/>
-          <path d="M74 31 C78 43, 77 55, 70 62 C70 52, 71 43, 69 33 Z" fill="#7dd3fc"/>
-        </svg>
-      `;
-
       function spawnChibiBurst(originX, originY, count = 12) {
         for (let i = 0; i < count; i++) {
           const el = document.createElement('div');
           el.className = 'chibi-particle';
-          el.innerHTML = CHIBI_REI_SVG;
+          const img = document.createElement('img');
+          img.src = 'deepseek_20261218_11ukdk.PNG';
+          img.alt = '';
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'contain';
+          img.style.display = 'block';
+          el.appendChild(img);
           chibiLayer.appendChild(el);
 
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
@@ -2036,7 +1918,7 @@
       const reiWalkerInner = document.getElementById('rei-walker-inner');
       const aviatorOverlay = document.getElementById('aviator-overlay');
 
-      reiWalkerInner.innerHTML = CHIBI_REI_SVG;
+      reiWalkerInner.innerHTML = '<img src="deepseek_20261218_t392ir.PNG" alt="Чиби Аянами Рей" style="width:100%;height:100%;object-fit:contain;display:block;">';
 
       let audioCtx = null;
       function getAudioCtx() {
@@ -2109,7 +1991,18 @@
       function appendLog(text, type = '') {
         const line = document.createElement('div');
         line.className = `console-line ${type}`.trim();
-        line.textContent = text;
+        if (type === 'rei') {
+          const avatar = document.createElement('img');
+          avatar.className = 'rei-msg-avatar';
+          avatar.src = 'deepseek_20261218_11ukdk.PNG';
+          avatar.alt = 'Рей';
+          const span = document.createElement('span');
+          span.textContent = text;
+          line.appendChild(avatar);
+          line.appendChild(span);
+        } else {
+          line.textContent = text;
+        }
         consoleOutput.appendChild(line);
         consoleOutput.scrollTop = consoleOutput.scrollHeight;
       }
