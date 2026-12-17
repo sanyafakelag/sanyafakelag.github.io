@@ -6,17 +6,18 @@
   <title>sanyafakelag</title>
   <style>
     :root {
-      --bg: #050508;
-      --surface: rgba(13, 15, 24, 0.56);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.2);
-      --text: #f5f7ff;
-      --muted: #8b95b0;
-      --violet: #7c5cff;
+      --bg: #040711;
+      --surface: rgba(10, 16, 32, 0.58);
+      --border: rgba(165, 243, 252, 0.12);
+      --border-strong: rgba(125, 211, 252, 0.34);
+      --text: #f8fafc;
+      --muted: #94a9c9;
+      --ice: #a5f3fc;
       --cyan: #38bdf8;
-      --pink: #e879f9;
-      --discord: #5865f2;
-      --youtube: #ff4d4d;
+      --blue: #3b82f6;
+      --violet: #818cf8;
+      --lavender: #c4b5fd;
+      --discord: #6366f1;
     }
 
     * {
@@ -36,37 +37,37 @@
       min-height: 100dvh;
       display: grid;
       place-items: center;
-      padding: 24px 16px;
+      padding: 28px 16px;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       position: relative;
     }
 
-    /* Dual-layer Linear/Vercel-style radial grid backdrop */
+    /* Dual-layer cold Rei-themed radial grid */
     .bg-grid {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-        linear-gradient(to right, rgba(124, 92, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+        linear-gradient(to right, rgba(165, 243, 252, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(165, 243, 252, 0.032) 1px, transparent 1px),
+        linear-gradient(to right, rgba(129, 140, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
       background-size: 56px 56px, 56px 56px, 224px 224px, 224px 224px;
-      mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 82% 78% at 50% 50%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 82% 78% at 50% 50%, #000 30%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Ambient deep-space glow */
+    /* Deep icy ambient aurora */
     .bg-aurora {
       position: fixed;
       inset: -20%;
       background:
-        radial-gradient(circle at 20% 18%, rgba(124, 92, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 80% 82%, rgba(56, 189, 248, 0.14), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(232, 121, 249, 0.06), transparent 55%);
-      filter: blur(42px);
+        radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(129, 140, 248, 0.16), transparent 46%),
+        radial-gradient(circle at 50% 45%, rgba(165, 243, 252, 0.07), transparent 55%);
+      filter: blur(44px);
       pointer-events: none;
       z-index: 0;
     }
@@ -76,16 +77,16 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 520px;
-      height: 520px;
+      width: 540px;
+      height: 540px;
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(124, 92, 255, 0.19) 0%,
-        rgba(56, 189, 248, 0.09) 35%,
+        rgba(56, 189, 248, 0.2) 0%,
+        rgba(129, 140, 248, 0.1) 36%,
         transparent 70%
       );
-      filter: blur(28px);
+      filter: blur(30px);
       pointer-events: none;
       transform: translate3d(-9999px, -9999px, 0);
       will-change: transform;
@@ -102,12 +103,32 @@
       z-index: 2;
     }
 
+    /* Layer for flying chibi Rei heads */
+    #chibi-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .chibi-particle {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.65));
+    }
+
     /* 3D Perspective Stage */
     .stage {
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       perspective: 1200px;
     }
 
@@ -115,20 +136,20 @@
     .card {
       position: relative;
       width: 100%;
-      padding: 38px 26px 28px;
-      border-radius: 28px;
-      background: linear-gradient(180deg, rgba(20, 23, 38, 0.66) 0%, rgba(9, 11, 19, 0.62) 100%);
-      backdrop-filter: blur(26px) saturate(145%);
-      -webkit-backdrop-filter: blur(26px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 42px 28px 28px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(14, 22, 42, 0.68) 0%, rgba(6, 10, 22, 0.64) 100%);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      border: 1px solid rgba(165, 243, 252, 0.1);
       box-shadow:
-        0 32px 96px rgba(0, 0, 0, 0.78),
-        0 0 42px rgba(124, 92, 255, 0.08),
-        0 1px 0 rgba(255, 255, 255, 0.16) inset;
+        0 34px 100px rgba(0, 0, 0, 0.8),
+        0 0 48px rgba(56, 189, 248, 0.09),
+        0 1px 0 rgba(224, 242, 254, 0.18) inset;
       text-align: center;
       transform-style: preserve-3d;
       will-change: transform;
-      animation: cardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: cardEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     /* Neon gradient border overlay */
@@ -140,10 +161,10 @@
       padding: 1px;
       background: linear-gradient(
         135deg,
-        rgba(124, 92, 255, 0.55),
-        rgba(56, 189, 248, 0.32) 35%,
-        rgba(255, 255, 255, 0.06) 60%,
-        rgba(232, 121, 249, 0.45)
+        rgba(165, 243, 252, 0.6),
+        rgba(56, 189, 248, 0.35) 35%,
+        rgba(255, 255, 255, 0.08) 60%,
+        rgba(129, 140, 248, 0.52)
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -160,14 +181,14 @@
       border-radius: inherit;
       background:
         radial-gradient(
-          460px circle at var(--mx, 50%) var(--my, 18%),
-          rgba(255, 255, 255, 0.1),
+          480px circle at var(--mx, 50%) var(--my, 16%),
+          rgba(186, 230, 253, 0.12),
           transparent 55%
         ),
         linear-gradient(
           125deg,
-          rgba(255, 255, 255, 0.06) 0%,
-          transparent 32%
+          rgba(224, 242, 254, 0.07) 0%,
+          transparent 34%
         );
       pointer-events: none;
     }
@@ -175,7 +196,7 @@
     @keyframes cardEnter {
       from {
         opacity: 0;
-        transform: translateY(22px) scale(0.97);
+        transform: translateY(24px) scale(0.96);
       }
       to {
         opacity: 1;
@@ -183,27 +204,38 @@
       }
     }
 
-    /* Floating avatar with rotating neon ring */
+    /* Floating avatar with rotating icy neon ring */
     .avatar-float {
       display: inline-block;
-      margin-bottom: 18px;
-      transform: translateZ(36px);
+      margin-bottom: 20px;
+      transform: translateZ(38px);
       animation: floatY 5.5s ease-in-out infinite;
     }
 
     @keyframes floatY {
-      0%, 100% { transform: translateZ(36px) translateY(0px); }
-      50% { transform: translateZ(36px) translateY(-8px); }
+      0%, 100% { transform: translateZ(38px) translateY(0px); }
+      50% { transform: translateZ(38px) translateY(-8px); }
     }
 
     .avatar-ring {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
       padding: 3px;
       display: grid;
       place-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .avatar-ring:hover {
+      transform: scale(1.04);
+    }
+
+    .avatar-ring:active {
+      transform: scale(0.95);
     }
 
     .avatar-ring::before {
@@ -213,29 +245,30 @@
       border-radius: 50%;
       background: conic-gradient(
         from 0deg,
-        var(--violet),
+        var(--ice),
         var(--cyan),
-        var(--pink),
-        var(--violet)
+        var(--violet),
+        #ffffff,
+        var(--ice)
       );
       animation: spinRing 7s linear infinite;
-      filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.45));
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.55));
     }
 
     .avatar-ring::after {
       content: "";
       position: absolute;
-      inset: -6px;
+      inset: -7px;
       border-radius: 50%;
       background: conic-gradient(
         from 180deg,
-        rgba(124, 92, 255, 0.35),
-        rgba(56, 189, 248, 0.35),
-        rgba(232, 121, 249, 0.25),
-        rgba(124, 92, 255, 0.35)
+        rgba(165, 243, 252, 0.35),
+        rgba(56, 189, 248, 0.4),
+        rgba(129, 140, 248, 0.35),
+        rgba(165, 243, 252, 0.35)
       );
-      filter: blur(16px);
-      opacity: 0.7;
+      filter: blur(18px);
+      opacity: 0.75;
       animation: spinRing 7s linear infinite;
       z-index: -1;
     }
@@ -252,40 +285,76 @@
       border-radius: 50%;
       object-fit: cover;
       display: block;
-      background: #0d101b;
-      border: 2px solid #080a12;
+      background: #0a1224;
+      border: 2px solid #050914;
     }
 
     .profile {
-      transform: translateZ(24px);
-      margin-bottom: 24px;
+      transform: translateZ(26px);
+      margin-bottom: 26px;
     }
 
     .nickname {
-      font-size: 1.75rem;
+      display: inline-block;
+      font-size: 1.82rem;
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.15;
-      margin-bottom: 6px;
-      background: linear-gradient(120deg, #ffffff 15%, #c4b5fd 55%, #38bdf8 95%);
+      margin-bottom: 8px;
+      background: linear-gradient(120deg, #ffffff 15%, #bae6fd 52%, #818cf8 95%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 0 32px rgba(124, 92, 255, 0.22);
+      text-shadow: 0 0 32px rgba(56, 189, 248, 0.25);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.16s ease, filter 0.25s ease;
+    }
+
+    .nickname:hover {
+      filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.45));
+    }
+
+    .nickname:active {
+      transform: scale(0.97);
+    }
+
+    /* Animated Rei color shimmer on click */
+    .nickname.rei-shimmer {
+      background: linear-gradient(
+        115deg,
+        #ffffff 0%,
+        #a5f3fc 20%,
+        #38bdf8 40%,
+        #818cf8 60%,
+        #e0f2fe 80%,
+        #ffffff 100%
+      );
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: reiShimmer 3s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.65));
+    }
+
+    @keyframes reiShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .bio {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--muted);
-      letter-spacing: 0.01em;
+      letter-spacing: 0.015em;
     }
 
     /* Staggered links */
     .links {
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      transform: translateZ(20px);
+      gap: 12px;
+      transform: translateZ(22px);
     }
 
     .link-btn {
@@ -295,9 +364,9 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 14px 18px;
+      padding: 15px 18px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(186, 230, 253, 0.035);
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
@@ -317,9 +386,8 @@
     }
 
     .link-btn:nth-child(1) { animation-delay: 0.12s; }
-    .link-btn:nth-child(2) { animation-delay: 0.2s; }
-    .link-btn:nth-child(3) { animation-delay: 0.28s; }
-    .link-btn:nth-child(4) { animation-delay: 0.36s; }
+    .link-btn:nth-child(2) { animation-delay: 0.22s; }
+    .link-btn:nth-child(3) { animation-delay: 0.32s; }
 
     @keyframes btnStagger {
       to {
@@ -339,9 +407,9 @@
       background: linear-gradient(
         115deg,
         transparent 0%,
-        rgba(255, 255, 255, 0.05) 35%,
-        rgba(255, 255, 255, 0.22) 50%,
-        rgba(255, 255, 255, 0.05) 65%,
+        rgba(224, 242, 254, 0.06) 35%,
+        rgba(224, 242, 254, 0.25) 50%,
+        rgba(224, 242, 254, 0.06) 65%,
         transparent 100%
       );
       transform: skewX(-20deg);
@@ -359,7 +427,7 @@
 
     .link-btn:hover {
       transform: translateY(-3px);
-      background: rgba(255, 255, 255, 0.075);
+      background: rgba(186, 230, 253, 0.075);
       border-color: var(--border-strong);
     }
 
@@ -368,23 +436,18 @@
     }
 
     .btn-telegram:hover {
-      border-color: rgba(56, 189, 248, 0.52);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(56, 189, 248, 0.26);
+      border-color: rgba(56, 189, 248, 0.58);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 26px rgba(56, 189, 248, 0.3);
     }
 
     .btn-discord:hover {
-      border-color: rgba(88, 101, 242, 0.56);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(88, 101, 242, 0.3);
+      border-color: rgba(129, 140, 248, 0.6);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 26px rgba(129, 140, 248, 0.32);
     }
 
     .btn-github:hover {
-      border-color: rgba(196, 181, 253, 0.48);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(124, 92, 255, 0.24);
-    }
-
-    .btn-youtube:hover {
-      border-color: rgba(255, 77, 77, 0.52);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 77, 77, 0.26);
+      border-color: rgba(165, 243, 252, 0.52);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 26px rgba(165, 243, 252, 0.25);
     }
 
     .link-left {
@@ -402,22 +465,17 @@
 
     .icon.telegram {
       color: #38bdf8;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
     }
 
     .icon.discord {
-      color: #6c79ff;
-      filter: drop-shadow(0 0 8px rgba(88, 101, 242, 0.5));
+      color: #818cf8;
+      filter: drop-shadow(0 0 8px rgba(129, 140, 248, 0.5));
     }
 
     .icon.github {
-      color: #e2e8f0;
-      filter: drop-shadow(0 0 8px rgba(226, 232, 240, 0.35));
-    }
-
-    .icon.youtube {
-      color: #ff4d4d;
-      filter: drop-shadow(0 0 8px rgba(255, 77, 77, 0.45));
+      color: #e0f2fe;
+      filter: drop-shadow(0 0 8px rgba(165, 243, 252, 0.4));
     }
 
     .link-btn:hover .icon {
@@ -425,19 +483,15 @@
     }
 
     .btn-telegram:hover .icon.telegram {
-      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.8));
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.85));
     }
 
     .btn-discord:hover .icon.discord {
-      filter: drop-shadow(0 0 14px rgba(88, 101, 242, 0.85));
+      filter: drop-shadow(0 0 14px rgba(129, 140, 248, 0.85));
     }
 
     .btn-github:hover .icon.github {
-      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.65));
-    }
-
-    .btn-youtube:hover .icon.youtube {
-      filter: drop-shadow(0 0 14px rgba(255, 77, 77, 0.85));
+      filter: drop-shadow(0 0 14px rgba(165, 243, 252, 0.8));
     }
 
     .label-col {
@@ -448,7 +502,7 @@
     }
 
     .label-title {
-      font-size: 0.97rem;
+      font-size: 0.98rem;
       font-weight: 600;
       letter-spacing: -0.01em;
     }
@@ -470,31 +524,54 @@
       color: var(--text);
     }
 
-    /* Compact Neon Music Player */
+    /* Compact Neon Music Player with 16:9 YouTube Video */
     .player {
       position: relative;
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: linear-gradient(160deg, rgba(22, 26, 44, 0.72), rgba(10, 12, 22, 0.68));
-      border: 1px solid rgba(124, 92, 255, 0.25);
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 20px;
+      background: linear-gradient(165deg, rgba(16, 26, 48, 0.74), rgba(6, 11, 24, 0.72));
+      border: 1px solid rgba(56, 189, 248, 0.26);
       box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(124, 92, 255, 0.12),
-        0 1px 0 rgba(255, 255, 255, 0.08) inset;
+        0 14px 36px rgba(0, 0, 0, 0.5),
+        0 0 26px rgba(56, 189, 248, 0.1),
+        0 1px 0 rgba(224, 242, 254, 0.1) inset;
       text-align: left;
       transform: translateZ(20px);
       opacity: 0;
-      animation: btnStagger 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards;
+      animation: btnStagger 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .player.is-playing {
-      border-color: rgba(56, 189, 248, 0.48);
+      border-color: rgba(165, 243, 252, 0.55);
       box-shadow:
-        0 12px 34px rgba(0, 0, 0, 0.5),
-        0 0 28px rgba(124, 92, 255, 0.24),
-        0 0 18px rgba(56, 189, 248, 0.16);
+        0 14px 38px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(56, 189, 248, 0.25),
+        0 0 20px rgba(129, 140, 248, 0.18);
+    }
+
+    /* 16:9 YouTube Video Container with Neon Frame */
+    .yt-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 13px;
+      background: #040711;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow:
+        0 0 20px rgba(56, 189, 248, 0.16),
+        inset 0 0 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .yt-video-wrap iframe,
+    .yt-video-wrap #yt-player {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
     }
 
     .player-top {
@@ -504,23 +581,23 @@
     }
 
     .play-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: linear-gradient(135deg, rgba(124, 92, 255, 0.28), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(165, 243, 252, 0.25);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
       color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 0 16px rgba(124, 92, 255, 0.25);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
       transition: transform 0.16s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .play-btn:hover {
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+      border-color: rgba(165, 243, 252, 0.65);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.48);
     }
 
     .play-btn:active {
@@ -539,7 +616,7 @@
     }
 
     .track-title {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -567,8 +644,8 @@
       width: 3px;
       height: 4px;
       border-radius: 99px;
-      background: linear-gradient(180deg, var(--cyan), var(--violet));
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, var(--ice), var(--violet));
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
       transition: height 0.2s ease, opacity 0.2s ease;
       opacity: 0.45;
     }
@@ -592,7 +669,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-top: 11px;
+      margin-top: 12px;
     }
 
     .time {
@@ -615,7 +692,7 @@
       background: linear-gradient(
         90deg,
         var(--cyan) var(--progress, 0%),
-        rgba(255, 255, 255, 0.12) var(--progress, 0%)
+        rgba(186, 230, 253, 0.14) var(--progress, 0%)
       );
       outline: none;
       cursor: pointer;
@@ -628,7 +705,7 @@
       height: 11px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 10px rgba(125, 211, 252, 0.95);
       cursor: pointer;
       transition: transform 0.15s ease;
     }
@@ -643,32 +720,20 @@
       border: none;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 10px rgba(125, 211, 252, 0.95);
       cursor: pointer;
-    }
-
-    /* Hidden YouTube IFrame container (non-zero size offscreen so audio stays active) */
-    .yt-hidden {
-      position: fixed;
-      left: -9999px;
-      top: -9999px;
-      width: 200px;
-      height: 200px;
-      opacity: 0.001;
-      pointer-events: none;
-      overflow: hidden;
     }
 
     /* Subtle Rickroll Easter Egg */
     .card-footer {
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       transform: translateZ(14px);
       font-size: 0.72rem;
-      color: rgba(139, 149, 176, 0.55);
+      color: rgba(148, 169, 201, 0.55);
     }
 
     .secret-egg {
@@ -678,14 +743,14 @@
       width: 22px;
       height: 22px;
       border-radius: 7px;
-      color: rgba(139, 149, 176, 0.42);
+      color: rgba(148, 169, 201, 0.45);
       text-decoration: none;
       transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
     .secret-egg:hover {
-      color: var(--pink);
-      background: rgba(232, 121, 249, 0.1);
+      color: var(--ice);
+      background: rgba(56, 189, 248, 0.12);
       transform: rotate(12deg) scale(1.1);
     }
 
@@ -698,14 +763,14 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(14, 17, 28, 0.9);
+      background: rgba(10, 16, 32, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       color: var(--text);
-      border: 1px solid rgba(88, 101, 242, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.55);
       box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.6),
-        0 0 28px rgba(88, 101, 242, 0.35);
+        0 14px 36px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(56, 189, 248, 0.32);
       padding: 11px 18px;
       border-radius: 14px;
       font-size: 0.9rem;
@@ -722,8 +787,8 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
+      background: #7dd3fc;
+      box-shadow: 0 0 10px #7dd3fc;
       flex-shrink: 0;
     }
 
@@ -734,17 +799,17 @@
 
     @media (max-width: 480px) {
       .card {
-        padding: 30px 18px 22px;
-        border-radius: 24px;
+        padding: 32px 18px 22px;
+        border-radius: 26px;
       }
 
       .avatar-ring {
-        width: 98px;
-        height: 98px;
+        width: 102px;
+        height: 102px;
       }
 
       .nickname {
-        font-size: 1.55rem;
+        font-size: 1.58rem;
       }
 
       .link-btn {
@@ -756,7 +821,8 @@
       .avatar-float,
       .avatar-ring::before,
       .avatar-ring::after,
-      .player.is-playing .eq span {
+      .player.is-playing .eq span,
+      .nickname.rei-shimmer {
         animation: none;
       }
     }
@@ -767,23 +833,24 @@
   <div class="bg-aurora" aria-hidden="true"></div>
   <div class="spotlight" id="spotlight" aria-hidden="true"></div>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="chibi-layer" aria-hidden="true"></div>
 
   <main class="stage">
     <section class="card" id="tilt-card" aria-label="Профиль sanyafakelag">
       <div class="avatar-float">
-        <div class="avatar-ring">
+        <div class="avatar-ring" id="avatar-trigger" role="button" tabindex="0" aria-label="Кликни для эффекта Аянами Рей">
           <img
             class="avatar"
             src="https://github.com/sanyafakelag.png?size=460"
             alt="Аватар sanyafakelag"
-            width="112"
-            height="112"
+            width="116"
+            height="116"
           >
         </div>
       </div>
 
       <div class="profile">
-        <h1 class="nickname">sanyafakelag</h1>
+        <h1 class="nickname" id="nickname-trigger" title="Нажми для перелива">sanyafakelag</h1>
         <p class="bio">make cool stuff :D</p>
       </div>
 
@@ -826,23 +893,13 @@
           </span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
-
-        <a class="link-btn btn-youtube" href="https://youtube.com" target="_blank" rel="noopener noreferrer">
-          <span class="link-left">
-            <svg class="icon youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M23 12s0-3.6-.5-5.3c-.3-1-1-1.7-2-2C18.8 4.2 12 4.2 12 4.2s-6.8 0-8.5.5c-1 .3-1.7 1-2 2C1 8.4 1 12 1 12s0 3.6.5 5.3c.3 1 1 1.7 2 2 1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5c1-.3 1.7-1 2-2 .5-1.7.5-5.3.5-5.3zM9.8 15.5v-7l6 3.5-6 3.5z"/>
-            </svg>
-            <span class="label-col">
-              <span class="label-title">YouTube</span>
-              <span class="label-sub">youtube.com</span>
-            </span>
-          </span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
       </nav>
 
-      <!-- Compact YouTube Music Player -->
+      <!-- Compact YouTube Music Player with 16:9 Video -->
       <div class="player" id="music-player" aria-label="Музыкальный плеер">
+        <div class="yt-video-wrap">
+          <div id="yt-player"></div>
+        </div>
         <div class="player-top">
           <button type="button" class="play-btn" id="play-toggle" aria-label="Воспроизвести трек">
             <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true">
@@ -853,7 +910,7 @@
             </svg>
           </button>
           <div class="track-meta">
-            <div class="track-title" id="track-title">YouTube Track</div>
+            <div class="track-title" id="track-title">Fly Me To The Moon - Claire</div>
             <div class="track-status" id="track-status">Нажмите Play</div>
           </div>
           <div class="eq" aria-hidden="true">
@@ -894,10 +951,6 @@
     </section>
   </main>
 
-  <div class="yt-hidden" aria-hidden="true">
-    <div id="yt-player"></div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span class="toast-dot" aria-hidden="true"></span>
     <span id="toast-text"></span>
@@ -909,6 +962,9 @@
       const spotlight = document.getElementById('spotlight');
       const canvas = document.getElementById('fx-canvas');
       const ctx = canvas.getContext('2d');
+      const chibiLayer = document.getElementById('chibi-layer');
+      const avatarTrigger = document.getElementById('avatar-trigger');
+      const nicknameTrigger = document.getElementById('nickname-trigger');
       const discordBtn = document.getElementById('discord-btn');
       const toast = document.getElementById('toast');
       const toastText = document.getElementById('toast-text');
@@ -931,10 +987,70 @@
         targetRy: 0
       };
 
-      const STAR_COUNT = 85;
-      const COLORS = ['rgba(255,255,255,', 'rgba(167,139,250,', 'rgba(56,189,248,', 'rgba(232,121,249,'];
+      const STAR_COUNT = 90;
+      const COLORS = ['rgba(255,255,255,', 'rgba(165,243,252,', 'rgba(56,189,248,', 'rgba(129,140,248,'];
       const stars = [];
       const bursts = [];
+      const chibis = [];
+
+      // Cute inline SVG Chibi Rei Ayanami head (ice-blue hair, red eyes, white plugsuit collar)
+      const CHIBI_REI_SVG = `
+        <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="reiHair" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+          <!-- Back hair -->
+          <path d="M12 30 C10 15, 20 8, 32 8 C44 8, 54 15, 52 30 L54 46 C48 49, 44 46, 44 46 L20 46 C20 46, 16 49, 10 46 Z" fill="url(#reiHair)"/>
+          <!-- Face -->
+          <circle cx="32" cy="33" r="16" fill="#fef2f2"/>
+          <!-- Plugsuit collar hint -->
+          <path d="M22 47 L32 53 L42 47 L40 55 L24 55 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5"/>
+          <!-- Red eyes -->
+          <ellipse cx="25.5" cy="35" rx="2.6" ry="3.3" fill="#e11d48"/>
+          <ellipse cx="38.5" cy="35" rx="2.6" ry="3.3" fill="#e11d48"/>
+          <circle cx="24.8" cy="33.8" r="1" fill="#ffffff"/>
+          <circle cx="37.8" cy="33.8" r="1" fill="#ffffff"/>
+          <!-- Blush -->
+          <ellipse cx="21.5" cy="38.5" rx="2.5" ry="1.2" fill="#fda4af" opacity="0.65"/>
+          <ellipse cx="42.5" cy="38.5" rx="2.5" ry="1.2" fill="#fda4af" opacity="0.65"/>
+          <!-- Tiny mouth -->
+          <path d="M30 41 Q32 42.5 34 41" fill="none" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- Bangs -->
+          <path d="M15 28 C16 14, 24 10, 32 10 C40 10, 48 14, 49 28 C46 24, 43 22, 41 29 C38 22, 35 20, 32 29 C29 20, 26 22, 23 29 C21 22, 18 24, 15 28 Z" fill="url(#reiHair)"/>
+          <!-- Side hairlocks -->
+          <path d="M14 27 C12 35, 13 43, 18 47 C18 40, 17 34, 18 28 Z" fill="#7dd3fc"/>
+          <path d="M50 27 C52 35, 51 43, 46 47 C46 40, 47 34, 46 28 Z" fill="#7dd3fc"/>
+        </svg>
+      `;
+
+      function spawnChibiBurst(originX, originY, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          el.className = 'chibi-particle';
+          el.innerHTML = CHIBI_REI_SVG;
+          chibiLayer.appendChild(el);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = 3.2 + Math.random() * 5.2;
+          const scale = 0.72 + Math.random() * 0.55;
+
+          chibis.push({
+            el,
+            x: originX - 22,
+            y: originY - 22,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.4,
+            rot: (Math.random() - 0.5) * 30,
+            vRot: (Math.random() - 0.5) * 8,
+            scale,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.008
+          });
+        }
+      }
 
       function resizeCanvas() {
         width = window.innerWidth;
@@ -1022,6 +1138,27 @@
         initStars();
       });
 
+      // Avatar click -> chibi Rei burst
+      function triggerAvatarBurst(e) {
+        const rect = avatarTrigger.getBoundingClientRect();
+        const cx = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+        const cy = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+        spawnChibiBurst(cx, cy, 12);
+      }
+
+      avatarTrigger.addEventListener('click', triggerAvatarBurst);
+      avatarTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerAvatarBurst();
+        }
+      });
+
+      // Nickname click -> Rei color-shifting shimmer
+      nicknameTrigger.addEventListener('click', () => {
+        nicknameTrigger.classList.toggle('rei-shimmer');
+      });
+
       function animate() {
         pointer.x += (pointer.tx - pointer.x) * 0.12;
         pointer.y += (pointer.ty - pointer.y) * 0.12;
@@ -1076,6 +1213,26 @@
           ctx.arc(b.x, b.y, b.radius * b.life, 0, Math.PI * 2);
           ctx.fillStyle = `${b.color}${b.life.toFixed(3)})`;
           ctx.fill();
+        }
+
+        for (let i = chibis.length - 1; i >= 0; i--) {
+          const c = chibis[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vx *= 0.985;
+          c.vy += 0.14;
+          c.rot += c.vRot;
+          c.life -= c.decay;
+
+          if (c.life <= 0) {
+            c.el.remove();
+            chibis.splice(i, 1);
+            continue;
+          }
+
+          const s = c.scale * (0.7 + 0.3 * c.life);
+          c.el.style.opacity = c.life.toFixed(3);
+          c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, 0) rotate(${c.rot.toFixed(1)}deg) scale(${s.toFixed(2)})`;
         }
 
         requestAnimationFrame(animate);
@@ -1133,7 +1290,6 @@
       const playToggle = document.getElementById('play-toggle');
       const iconPlay = document.getElementById('icon-play');
       const iconPause = document.getElementById('icon-pause');
-      const trackTitle = document.getElementById('track-title');
       const trackStatus = document.getElementById('track-status');
       const timeCurrent = document.getElementById('time-current');
       const timeDuration = document.getElementById('time-duration');
@@ -1182,13 +1338,9 @@
         clearInterval(progressTimer);
       }
 
-      function syncVideoMetadata() {
-        if (!ytPlayer || !ytPlayer.getVideoData) return;
-        const data = ytPlayer.getVideoData();
-        if (data && data.title) {
-          trackTitle.textContent = data.title;
-        }
-        const duration = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+      function syncDuration() {
+        if (!ytPlayer || !ytPlayer.getDuration) return;
+        const duration = ytPlayer.getDuration();
         if (duration > 0) {
           timeDuration.textContent = formatTime(duration);
         }
@@ -1210,14 +1362,14 @@
             onReady: () => {
               isReady = true;
               ytPlayer.setVolume(85);
-              syncVideoMetadata();
+              syncDuration();
               if (pendingPlay) {
                 pendingPlay = false;
                 ytPlayer.playVideo();
               }
             },
             onStateChange: (event) => {
-              syncVideoMetadata();
+              syncDuration();
               if (event.data === YT.PlayerState.PLAYING) {
                 setPlayingUI(true);
                 startProgressLoop();
