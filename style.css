@@ -1,19 +1,19 @@
 @font-face {
   font-family: Manrope;
-  src: url("assets/manrope-latin.woff2") format("woff2");
+  src: url("./manrope-latin.woff2") format("woff2");
   font-weight: 400 800;
   font-display: swap;
 }
 @font-face {
   font-family: Manrope;
-  src: url("assets/manrope-cyrillic.woff2") format("woff2");
+  src: url("./manrope-cyrillic.woff2") format("woff2");
   font-weight: 400 800;
   font-display: swap;
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("assets/jetbrains-mono-latin.woff2") format("woff2");
+  src: url("./jetbrains-mono-latin.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -135,12 +135,12 @@ main { min-width: 0; }
 @keyframes float { 50% { transform: translateY(-5px); } }
 .portrait {
   position: absolute;
+  z-index: 1;
   inset: 4px;
   overflow: hidden;
   border-radius: 50%;
   outline: 1px solid #ffffff88;
   outline-offset: 3px;
-  background: white;
   box-shadow: 0 0 18px #ffffff38, 0 0 64px #ffffff21;
   transition: box-shadow .45s, scale .55s var(--ease);
 }
@@ -176,11 +176,6 @@ main { min-width: 0; }
   box-shadow: 0 0 5px 1px white, 0 0 14px 3px #ffffff6b;
   offset-path: ellipse(50% 50% at center);
   animation: revolve 9s linear infinite;
-}
-.ring.front {
-  clip-path: inset(50% -6% -30%);
-  border-color: #ffffffe6;
-  box-shadow: 0 1px 3px #00000052, inset 0 -1px 3px #00000029;
 }
 @keyframes revolve { to { offset-distance: 100%; } }
 @keyframes precess { from { transform: rotate(-23deg); } to { transform: rotate(-11deg); } }
